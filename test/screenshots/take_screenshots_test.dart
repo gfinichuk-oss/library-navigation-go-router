@@ -89,6 +89,7 @@ void main() {
     await tapText(tester, 'Профіль');
     await tapKey(tester, 'edit_profile_button');
     await tester.enterText(find.byKey(const ValueKey('name_field')), 'Олена К.');
+    await tester.pump();
     await tester.pageBack();
     await tester.pumpAndSettle();
     await _shoot('12-popscope-dialog');
