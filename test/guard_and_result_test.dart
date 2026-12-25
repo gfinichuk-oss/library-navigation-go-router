@@ -131,6 +131,7 @@ void main() {
       await tapKey(tester, 'edit_profile_button');
       await tester.enterText(
           find.byKey(const ValueKey('name_field')), 'Інше імя');
+      await tester.pump(); // PopScope оновлюється після перебудови
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.text('Незбережені зміни'), findsOneWidget);
