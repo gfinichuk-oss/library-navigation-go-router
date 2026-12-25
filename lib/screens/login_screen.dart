@@ -41,8 +41,9 @@ class _LoginScreenState extends State<LoginScreen> {
         : '/catalog';
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final current = GoRouterState.of(context).matchedLocation;
-      if (current == '/login') context.go(target);
+      final router = GoRouter.of(context);
+      final current = router.routeInformationProvider.value.uri.path;
+      if (current == '/login') router.go(target);
     });
   }
 

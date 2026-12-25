@@ -57,7 +57,7 @@ void main() {
 
   testWidgets('2. Бронювання без входу -> вхід -> повернення', (tester) async {
     await pumpApp(tester);
-    await tapKey(tester, 'book_15');
+    await tapKey(tester, 'book_4');
     await tapKey(tester, 'reserve_button');
     await _shoot('5-login-redirect');
 
