@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../models/reader.dart';
 import '../state/app_state.dart';
@@ -32,6 +33,17 @@ class _LoginScreenState extends State<LoginScreen> {
     AppScope.read(context).login(
       Reader(name: _name.text.trim(), cardNumber: _card.text.trim()),
     );
+    // Основний шлях повернення - redirect + refreshListenable. Якщо роутер
+    // після оновлення все ще показує цей екран (вхід відкрито поверх стеку),
+    // переходимо на запам'ятовану адресу явно.
+    final target = (widget.from != null && widget.from!.startsWith('/'))
+        ? widget.from!
+        : '/catalog';
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final current = GoRouterState.of(context).matchedLocation;
+      if (current == '/login') context.go(target);
+    });
   }
 
   @override

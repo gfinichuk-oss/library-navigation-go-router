@@ -54,7 +54,10 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       Reader(name: _name.text.trim(), cardNumber: _card.text.trim()),
     );
     setState(() => _saved = true);
-    context.pop();
+    // canPop оновиться лише після перебудови, тому виходимо після кадру.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.pop();
+    });
   }
 
   @override
@@ -63,6 +66,10 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       canPop: !_dirty,
       onPopInvokedWithResult: (didPop, _) async {
         if (didPop) return;
+        if (!_dirty) {
+          context.pop();
+          return;
+        }
         final leave = await confirmDiscard(context);
         if (leave && context.mounted) context.pop();
       },
