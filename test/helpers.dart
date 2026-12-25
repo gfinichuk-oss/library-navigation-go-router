@@ -30,11 +30,10 @@ Future<void> tapText(WidgetTester tester, String text) async {
   await tester.pumpAndSettle();
 }
 
-/// Поточна адреса роутера.
+/// Поточна адреса верхнього екрана (враховує і push-екрани).
 String currentLocation(WidgetTester tester) {
   final context = tester.element(find.byType(Scaffold).last);
-  final config = GoRouter.of(context).routerDelegate.currentConfiguration;
-  return config.uri.toString();
+  return GoRouterState.of(context).uri.toString();
 }
 
 AppState appState(WidgetTester tester) =>
