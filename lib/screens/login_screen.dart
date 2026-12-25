@@ -41,9 +41,8 @@ class _LoginScreenState extends State<LoginScreen> {
         : '/catalog';
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final router = GoRouter.of(context);
-      final current = router.routeInformationProvider.value.uri.path;
-      if (current == '/login') router.go(target);
+      // Екран ще живий - redirect його не прибрав, тож переходимо самі.
+      GoRouter.of(context).go(target);
     });
   }
 
